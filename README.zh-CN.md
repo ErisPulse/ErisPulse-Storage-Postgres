@@ -1,4 +1,4 @@
-[English](README.md) | [简体中文](README.zh-CN.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [Русский](README.ru.md)
 
 <div align="center">
 
@@ -27,13 +27,13 @@
 pip install ErisPulse[postgres]
 ```
 
-extras 是本包的兼容入口，直接装包等价：
+框架 2.13+ 的 extras 是本包的兼容入口，直接装包等价：
 
 ```bash
 pip install ErisPulse-Storage-Postgres
 ```
 
-依赖 `ErisPulse>=2.13`、`asyncpg`。
+依赖 `ErisPulse>=2.12.1,<3`、`asyncpg`。框架 2.13+ 的 `ErisPulse[postgres]` 会拉取本包；2.12.x 下该 extras 直接安装 `asyncpg`。
 
 ## 启用
 

@@ -1,4 +1,4 @@
-[English](README.md) | [简体中文](README.zh-CN.md)
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [Русский](README.ru.md)
 
 <div align="center">
 
@@ -27,13 +27,13 @@ A storage driver for the [ErisPulse](https://github.com/ErisPulse/ErisPulse) fra
 pip install ErisPulse[postgres]
 ```
 
-The extra is a compatibility alias for this package; installing it directly works too:
+On framework 2.13+ the extra is a compatibility alias for this package; installing it directly works too:
 
 ```bash
 pip install ErisPulse-Storage-Postgres
 ```
 
-Requires `ErisPulse>=2.13` and `asyncpg`.
+Requires `ErisPulse>=2.12.1,<3` and `asyncpg`. On framework 2.13+ the `ErisPulse[postgres]` extra pulls this package; on 2.12.x the extra installs `asyncpg` directly.
 
 ## Enable
 
