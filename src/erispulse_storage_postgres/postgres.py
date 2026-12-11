@@ -13,7 +13,7 @@ ErisPulse PostgreSQL 存储后端（asyncpg 异步原生实现）
 
 import re
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, ClassVar
 
 from ErisPulse.Core.Bases.config_schema import BaseConfig
 from ErisPulse.Core.Bases.errors import StorageUnreachableError
@@ -65,24 +65,30 @@ class PostgresDialect(SQLDialect):
     def table_columns_sql(self, table_name: str) -> tuple[str, list[str]]:
         """{!--< internal-use >!--} information_schema 列举表现有列名"""
         return (
-            "SELECT column_name FROM information_schema.columns "
-            "WHERE table_schema = current_schema() AND table_name = ?",
+            (
+                "SELECT column_name FROM information_schema.columns "
+                "WHERE table_schema = current_schema() AND table_name = ?"
+            ),
             [table_name],
         )
 
     def has_table_sql(self, table_name: str) -> tuple[str, list[str]]:
         """{!--< internal-use >!--} information_schema 查询当前 schema"""
         return (
-            "SELECT table_name FROM information_schema.tables "
-            "WHERE table_schema = current_schema() AND table_name = ?",
+            (
+                "SELECT table_name FROM information_schema.tables "
+                "WHERE table_schema = current_schema() AND table_name = ?"
+            ),
             [table_name],
         )
 
     def has_index_sql(self, table: str, index: str) -> tuple[str, list[str]]:
         """{!--< internal-use >!--} pg_indexes 查询当前 schema"""
         return (
-            "SELECT indexname FROM pg_indexes "
-            "WHERE schemaname = current_schema() AND tablename = ? AND indexname = ?",
+            (
+                "SELECT indexname FROM pg_indexes "
+                "WHERE schemaname = current_schema() AND tablename = ? AND indexname = ?"
+            ),
             [table, index],
         )
 
@@ -95,7 +101,7 @@ class PostgresDialect(SQLDialect):
         """{!--< internal-use >!--} 连接级 lastval()"""
         return "SELECT lastval()"
 
-    _type_map: dict[str, str] = {
+    _type_map: ClassVar[dict[str, str]] = {
         "DOUBLE": "DOUBLE PRECISION",
         "CLOB": "TEXT",
         "NCLOB": "TEXT",
@@ -349,18 +355,18 @@ class PostgresStorage(_SingletonMixin, SQLStorageBase):
         if resource is not None:
             try:
                 await resource.release(conn)
-            except Exception:
+            except Exception:  # noqa: BLE001
                 # 归还失败（连接状态未知）：直接丢弃，池侧按断连淘汰
                 try:
                     await conn.close()
-                except Exception as e:
+                except Exception as e:  # noqa: BLE001
                     logger.debug(
                         i18n.t("core.storage.txn_conn_release_failed", error=e)
                     )
             return
         try:
             await conn.close()
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             logger.debug(i18n.t("core.storage.txn_conn_release_failed", error=e))
 
     # 事务控制（asyncpg 推荐使用 transaction() 句柄）
