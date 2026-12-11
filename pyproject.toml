@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ErisPulse-Storage-Postgres"
+version = "0.1.3"
+description = "PostgreSQL storage backend for ErisPulse (asyncpg async-native) | ErisPulse 的 PostgreSQL 存储后端（asyncpg 异步原生）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+
+authors = [
+    { name = "ErisDev" }
+]
+
+maintainers = [
+    { name = "艾莉丝·格雷拉特(WSu2059)", email = "wsu2059@qq.com" }
+]
+
+keywords = ["erispulse", "storage", "postgres", "postgresql", "asyncpg", "async"]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Framework :: AsyncIO",
+    "Typing :: Typed",
+]
+
+dependencies = [
+    "ErisPulse>=2.12.1,<3",
+    "asyncpg>=0.29.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ErisPulse/ErisPulse"
+Documentation = "https://www.erisdev.com#docs"
+Repository = "https://github.com/ErisPulse/ErisPulse"
+Issues = "https://github.com/ErisPulse/ErisPulse/issues"
+
+[project.entry-points."erispulse.driver.storage"]
+postgres = "erispulse_storage_postgres"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/erispulse_storage_postgres"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/erispulse_storage_postgres"]
