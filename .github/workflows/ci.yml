@@ -1,0 +1,49 @@
+name: CI / 持续集成
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          uv pip install "ErisPulse>=2.13.0.dev0" pytest pytest-asyncio ruff build
+          uv pip install -e .
+
+      - name: Checkout shared CI scripts
+        uses: actions/checkout@v4
+        with:
+          repository: ErisPulse/.github
+          ref: main
+          path: .shared-ci
+          sparse-checkout: .github/scripts
+
+      - name: Min SDK lint / 最低 SDK 声明检查
+        run: |
+          uv run --no-sync python .shared-ci/.github/scripts/check_min_sdk.py .
+          rm -rf .shared-ci
+
+      - name: Ruff
+        run: uv run --no-sync ruff check .
+
+      - name: Offline tests
+        run: |
+          if [ -d tests ]; then
+            uv run --no-sync pytest tests -q --import-mode=importlib -p no:cacheprovider
+          else
+            echo "tests directory absent; offline tests skipped"
+          fi
+
+      - name: Build
+        run: uv run --no-sync python -m build
